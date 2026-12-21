@@ -3,6 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { HIDE_NOV_OPEN_HOUSE } from "@/lib/site-flags";
+
+const ACADEMY_BAR_LONG_OPEN_HOUSE =
+  "Shooting & Scoring Academy · Grades 6–9 · Open House Nov 19–21 · $30 intro class";
+const ACADEMY_BAR_LONG_ENROLLING =
+  "Shooting & Scoring Academy · Grades 6–9 · Now enrolling";
+const ACADEMY_BAR_SHORT_OPEN_HOUSE = "Academy Open House · Nov 19–21";
+const ACADEMY_BAR_SHORT_ENROLLING = "Shooting & Scoring Academy";
 
 const LINKS: Array<{ href: string; label: string; external?: boolean }> = [
   { href: "https://academy.nobackboard.com/", label: "Academy", external: true },
@@ -115,10 +123,11 @@ export default function Header() {
       >
         <span className="ab-new">New</span>
         <span className="ab-long">
-          Shooting &amp; Scoring Academy · Grades 6–9 · Open House Nov 19–21 ·
-          $30 intro class
+          {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_LONG_ENROLLING : ACADEMY_BAR_LONG_OPEN_HOUSE}
         </span>
-        <span className="ab-short">Academy Open House · Nov 19–21</span>
+        <span className="ab-short">
+          {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_SHORT_ENROLLING : ACADEMY_BAR_SHORT_OPEN_HOUSE}
+        </span>
         <span className="ab-go">Register →</span>
       </a>
     </header>

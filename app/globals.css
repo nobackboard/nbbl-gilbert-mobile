@@ -2298,6 +2298,11 @@ body.nav-open .academy-bar {
     grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
     gap: 64px;
   }
+
+  .academy-grid.academy-grid--no-flyer {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+  }
 }
 
 .thanks-page,

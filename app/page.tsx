@@ -8,6 +8,10 @@ import Reveal from "@/components/Reveal";
 import StickyCta from "@/components/StickyCta";
 import SmartWaiverWidget from "@/components/SmartWaiverWidget";
 import TeamOffers from "@/components/TeamOffers";
+import { HIDE_NOV_OPEN_HOUSE } from "@/lib/site-flags";
+
+const ACADEMY_PROMO_FLYER_ALT =
+  "No Backboard Basketball Gym Shooting & Scoring Academy Open House, November 19–21. Co-ed, grades 6–9, 90-minute group classes, $30 introductory class. Register now at nobackboard.com/academy.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -74,22 +78,26 @@ export default function HomePage() {
         </section>
 
         <section className="section academy-promo" id="academy" aria-labelledby="academy-heading">
-          <div className="shell academy-grid">
-            <a
-              className="academy-flyer"
-              href="https://academy.nobackboard.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Register for the No Backboard Shooting & Scoring Academy"
-            >
-              <Image
-                src="/assets/academy-promo.webp"
-                alt="No Backboard Basketball Gym Shooting & Scoring Academy Open House, November 19–21. Co-ed, grades 6–9, 90-minute group classes, $30 introductory class. Register now at nobackboard.com/academy."
-                width={720}
-                height={1280}
-                sizes="(max-width: 899px) 90vw, 380px"
-              />
-            </a>
+          <div
+            className={`shell academy-grid${HIDE_NOV_OPEN_HOUSE ? " academy-grid--no-flyer" : ""}`}
+          >
+            {HIDE_NOV_OPEN_HOUSE ? null : (
+              <a
+                className="academy-flyer"
+                href="https://academy.nobackboard.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Register for the No Backboard Shooting & Scoring Academy"
+              >
+                <Image
+                  src="/assets/academy-promo.webp"
+                  alt={ACADEMY_PROMO_FLYER_ALT}
+                  width={720}
+                  height={1280}
+                  sizes="(max-width: 899px) 90vw, 380px"
+                />
+              </a>
+            )}
             <div className="academy-copy">
               <p className="eyebrow academy-kicker">Now enrolling · Grades 6–9</p>
               <h2 className="display academy-title" id="academy-heading">
@@ -104,10 +112,12 @@ export default function HomePage() {
                 to work in a live scrimmage.
               </p>
               <ul className="academy-points">
-                <li>
-                  <b>Open House, Nov 19–21:</b> a $30 introductory class, with
-                  the $30 credited if you join within 7 days.
-                </li>
+                {HIDE_NOV_OPEN_HOUSE ? null : (
+                  <li>
+                    <b>Open House, Nov 19–21:</b> a $30 introductory class, with
+                    the $30 credited if you join within 7 days.
+                  </li>
+                )}
                 <li>
                   <b>Classes start Tuesday, Dec 1:</b> Tuesday–Saturday, co-ed,
                   grouped by grade.
