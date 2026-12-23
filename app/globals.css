@@ -2647,6 +2647,22 @@ body.nav-open .academy-bar {
   font-size: 14px;
 }
 
+.training-option .training-spots {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.training-pay {
+  max-width: 760px;
+  margin: 56px 0 32px;
+  scroll-margin-top: 110px;
+}
+
+.training-pay h2 {
+  font-size: clamp(36px, 8vw, 56px);
+  margin: 0 0 12px;
+}
+
 .training-form > .form-checkbox {
   margin: 28px 0 24px;
 }
@@ -2677,7 +2693,7 @@ body.nav-open .academy-bar {
   font-size: 18px;
 }
 
-.training-donate,
+.training-paid,
 .training-done > .btn {
   margin-top: 24px;
 }

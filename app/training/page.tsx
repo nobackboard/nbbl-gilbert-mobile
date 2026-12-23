@@ -3,10 +3,11 @@ import Image from "next/image";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import TrainingForm from "@/components/forms/TrainingForm";
+import { TRAINING_PAY_LINK } from "@/lib/training";
 import { getMinorWaivers } from "@/lib/waivers";
 
 const DESCRIPTION =
-  "Free youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, ages 11–17, 90-minute sessions. Sign up your child.";
+  "Youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, ages 11–17, 90-minute sessions. Pay what you feel it's worth.";
 
 export const metadata: Metadata = {
   title: "Youth Training Sessions",
@@ -42,8 +43,8 @@ export default function TrainingPage() {
               <p className="training-when">December 28–30 · 1 PM – 4 PM</p>
               <p className="lead">
                 Ball handling, finishing, shooting and organized scrimmages with
-                Coach LT and Coach Z. Free to attend, and donations of any size
-                are welcome.
+                Coach LT and Coach Z. Pay what you feel these first sessions are
+                worth.
               </p>
               <a className="btn primary" href="#sign-up">
                 Sign up your child
@@ -63,7 +64,7 @@ export default function TrainingPage() {
           <dl className="training-facts">
             <div>
               <dt>Ages</dt>
-              <dd>11 to 17</dd>
+              <dd>Designed for 11 to 17</dd>
             </div>
             <div>
               <dt>Sessions</dt>
@@ -88,6 +89,22 @@ export default function TrainingPage() {
               Sign up
             </h2>
             <TrainingForm waivers={getMinorWaivers()} />
+          </section>
+
+          <section id="pay" className="training-pay" aria-labelledby="pay-title">
+            <h2 id="pay-title" className="display">
+              Pay what you feel
+            </h2>
+            <p className="lead">
+              There&apos;s no set price for these first sessions. Pay what you
+              feel they&apos;re worth to you and your child.
+            </p>
+            {TRAINING_PAY_LINK ? (
+              <a className="btn outline" href={TRAINING_PAY_LINK} target="_blank" rel="noopener noreferrer">
+                Pay with PayPal
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+            ) : null}
           </section>
 
           <p className="form-note">

@@ -8,7 +8,7 @@ import {
   formatTime,
   groupByDay,
   SKILL_LEVELS,
-  TRAINING_DONATION_LINK,
+  TRAINING_PAY_LINK,
   type TrainingSlot,
 } from "@/lib/training";
 import type { WaiverForm } from "@/lib/waivers";
@@ -21,8 +21,8 @@ const emptyChild = { child_first: "", child_last: "", child_dob: "", skill_level
 const slotTimes = (slot: BookedSlot) => `${formatTime(slot.start)} – ${formatTime(slot.end)}`;
 
 function spotsText(slot: TrainingSlot) {
+  if (slot.spots_left === 0) return "Full, sign-up closed";
   if (!slot.open) return "Closed";
-  if (slot.spots_left === 0) return "Full";
   return slot.spots_left === 1 ? "1 spot left" : `${slot.spots_left} spots left`;
 }
 
@@ -36,7 +36,7 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
   const [botCheck, setBotCheck] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [booked, setBooked] = useState<{ child: string; slots: BookedSlot[] } | null>(null);
+  const [booked, setBooked] = useState<{ child: string; slots: BookedSlot[]; emailed: boolean } | null>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
 
   const loadSlots = useCallback(async () => {
@@ -60,9 +60,20 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
     }
   }, []);
 
+  // Keep the spot counts current while a parent fills in the form.
   useEffect(() => {
+    if (booked) return;
     void loadSlots();
-  }, [loadSlots]);
+    const refresh = () => {
+      if (document.visibilityState === "visible") void loadSlots();
+    };
+    const timer = window.setInterval(refresh, 30_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [loadSlots, booked]);
 
   useEffect(() => {
     if (booked) doneRef.current?.focus();
@@ -83,13 +94,13 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...parent, ...child, slot_ids: slotIds, guardian, botCheck }),
       });
-      const data = (await response.json()) as { ok?: boolean; child?: string; slots?: BookedSlot[]; error?: string };
+      const data = (await response.json()) as { ok?: boolean; child?: string; slots?: BookedSlot[]; emailed?: boolean; error?: string };
       if (!response.ok || !data.ok || !data.child || !data.slots) {
         if (response.status === 409) void loadSlots();
         throw new Error(data.error ?? "We couldn't complete the sign-up. Please try again.");
       }
       trackEvent("contact_submit", { form: "youth_training" });
-      setBooked({ child: data.child, slots: data.slots });
+      setBooked({ child: data.child, slots: data.slots, emailed: data.emailed === true });
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "We couldn't complete the sign-up. Please try again.");
     } finally {
@@ -102,7 +113,6 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
     setChild(emptyChild);
     setPicked({});
     setGuardian(false);
-    void loadSlots();
   }
 
   if (booked) {
@@ -118,7 +128,11 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
             </li>
           ))}
         </ul>
-        <p>Take a screenshot of these times. We don&apos;t send a confirmation email.</p>
+        <p>
+          {booked.emailed
+            ? `We emailed these times and the waiver links to ${parent.email}.`
+            : "We couldn't send your confirmation email, but the spot is saved. Take a screenshot of these times and sign both waivers below."}
+        </p>
 
         <div className="training-must" role="note">
           <h4>Now sign both waivers</h4>
@@ -141,11 +155,11 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
           </ol>
         </div>
 
-        {TRAINING_DONATION_LINK ? (
-          <div className="training-donate">
-            <p>The sessions are free. If you&apos;d like to support them, a donation of any size helps.</p>
-            <a className="btn outline" href={TRAINING_DONATION_LINK} target="_blank" rel="noopener noreferrer">
-              Donate with PayPal
+        {TRAINING_PAY_LINK ? (
+          <div className="training-paid">
+            <p>There&apos;s no set price for these first sessions. Pay what you feel they&apos;re worth.</p>
+            <a className="btn outline" href={TRAINING_PAY_LINK} target="_blank" rel="noopener noreferrer">
+              Pay with PayPal
               <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
@@ -234,8 +248,8 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
           </label>
           <label className="form-field">
             <span>Birthdate</span>
-            <input {...childInput("child_dob")} type="date" min="2008-12-29" max="2015-12-30" autoComplete="off" />
-            <small>Ages 11 to 17</small>
+            <input {...childInput("child_dob")} type="date" min="1920-01-01" max={new Date().toISOString().slice(0, 10)} suppressHydrationWarning autoComplete="off" />
+            <small>These sessions are designed for ages 11 to 17.</small>
           </label>
         </div>
         <div className="training-skills" role="radiogroup" aria-label="Skill level">
@@ -288,7 +302,7 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
                       />
                       <span>
                         <strong>{slotTimes(slot)}</strong>
-                        <small>{spotsText(slot)}</small>
+                        <small className={available ? "training-spots" : undefined}>{spotsText(slot)}</small>
                       </span>
                     </label>
                   );

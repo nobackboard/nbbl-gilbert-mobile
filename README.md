@@ -121,7 +121,8 @@ To add another form, append it to `WAIVER_FORMS` in `lib/waivers.ts`. The index 
 
 Parents sign up a child for December 28–30, 2026 (`app/training/page.tsx`, `components/forms/TrainingForm.tsx`). Sign-ups are **not** stored here or in HubSpot: `app/api/training/route.ts` passes them to the back office (`https://backoffice.nobackboard.com/sign/up/training`), which holds the time slots, enforces the limit per slot, and lists sign-ups on **Training sign-ups**. Change dates, limits and closing time there (`nobackboard/nbbl-backoffice`, README › Training sign-ups).
 
-- The PayPal donation button appears after sign-up once `DONATION_LINK` in `lib/training.ts` (or `NEXT_PUBLIC_PAYPAL_LINK_DONATION`) is set.
+- Families pay what they feel the first sessions are worth. The PayPal buttons (after sign-up, and at `/training#pay`, which the confirmation email links to) appear once `PAY_LINK` in `lib/training.ts` (or `NEXT_PUBLIC_PAYPAL_LINK_TRAINING`) is set.
+- The back office emails the parent a confirmation and notifies members@nobackboard.com.
 - The form carries `data-hs-do-not-collect`, so HubSpot's tracking script does not copy children's details.
 - To test locally, run the back office with `npm run dev` and set `TRAINING_API_URL=http://localhost:8787/sign/up/training`.
 

@@ -1,10 +1,9 @@
 /** Youth Training Sessions: shared by the /training page, its form and its API route. */
 
-/** PayPal donation link. Leave empty to hide the donation button. */
-const DONATION_LINK = "";
+/** PayPal pay-what-you-feel link. Leave empty to hide the payment buttons. */
+const PAY_LINK = "";
 
-export const TRAINING_DONATION_LINK =
-  process.env.NEXT_PUBLIC_PAYPAL_LINK_DONATION?.trim() || DONATION_LINK;
+export const TRAINING_PAY_LINK = process.env.NEXT_PUBLIC_PAYPAL_LINK_TRAINING?.trim() || PAY_LINK;
 
 export const TRAINING_API_DEFAULT = "https://backoffice.nobackboard.com/sign/up/training";
 
