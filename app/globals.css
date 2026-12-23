@@ -1675,6 +1675,40 @@ footer {
   text-decoration: underline;
 }
 
+.sunday-runs-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 4px;
+}
+
+.sunday-runs-intro-copy {
+  min-width: 0;
+}
+
+.sunday-runs-uhoop-photo {
+  margin: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.sunday-runs-uhoop-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .sunday-runs-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 42%);
+    gap: 32px 48px;
+    align-items: start;
+  }
+}
+
 .sunday-runs-details {
   max-width: 36rem;
   margin: 24px 0 8px;

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getAzExclusiveHoopsWaivers } from "@/lib/waivers";
 
 const QUESTIONS_EMAIL = "members@nobackboard.com";
+const UHOOP_ACTION_ALT = "Men playing basketball on the UHoop";
 
 export const metadata: Metadata = {
   title: "Sunday Runs waivers",
@@ -37,21 +39,39 @@ export default function SundayRunsPage() {
       <Header />
       <main className="waivers-page sunday-runs-page">
         <div className="shell">
-          <p className="chapter-kicker">No Backboard Basketball Gym</p>
-          <h1 className="display">Sunday Runs.</h1>
-          <div className="sunday-runs-details" role="group" aria-label="Event details">
-            <p className="sunday-runs-detail-line">
-              <span className="sunday-runs-detail-label">When</span>
-              Sunday, December 27, 2026 · 2:00 PM – 6:00 PM
-            </p>
-            <p className="sunday-runs-detail-line">
-              <span className="sunday-runs-detail-label">Who</span>
-              18+ · Competitive hoopers preferred
-            </p>
-            <p className="sunday-runs-detail-line">
-              <span className="sunday-runs-detail-label">Registration</span>
-              Closes 12:00 PM Sunday
-            </p>
+          <div className="sunday-runs-intro">
+            <div className="sunday-runs-intro-copy">
+              <p className="chapter-kicker">No Backboard Basketball Gym</p>
+              <h1 className="display">Sunday Runs.</h1>
+              <div
+                className="sunday-runs-details"
+                role="group"
+                aria-label="Event details"
+              >
+                <p className="sunday-runs-detail-line">
+                  <span className="sunday-runs-detail-label">When</span>
+                  Sunday, December 27, 2026 · 2:00 PM – 6:00 PM
+                </p>
+                <p className="sunday-runs-detail-line">
+                  <span className="sunday-runs-detail-label">Who</span>
+                  18+ · Competitive hoopers preferred
+                </p>
+                <p className="sunday-runs-detail-line">
+                  <span className="sunday-runs-detail-label">Registration</span>
+                  Closes 12:00 PM Sunday
+                </p>
+              </div>
+            </div>
+            <figure className="sunday-runs-uhoop-photo">
+              <Image
+                src="/assets/sundayruns-uhoop-action.jpg"
+                alt={UHOOP_ACTION_ALT}
+                width={1076}
+                height={716}
+                sizes="(min-width: 900px) 38vw, 100vw"
+                className="sunday-runs-uhoop-img"
+              />
+            </figure>
           </div>
           <p className="lead">
             Complete both waivers below before you check in for Sunday Runs.
