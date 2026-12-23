@@ -1599,6 +1599,34 @@ footer {
   text-decoration: underline;
 }
 
+.az-signup-callout {
+  max-width: 28rem;
+  margin: 28px 0 24px;
+  padding: 18px 16px 20px;
+  background: var(--yellow);
+  color: #090a0f;
+  border: 4px solid #090a0f;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.az-signup-callout-line {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.az-signup-callout-enter {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(26px, 7.5vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
 .az-waiver-steps {
   max-width: 28rem;
 }
