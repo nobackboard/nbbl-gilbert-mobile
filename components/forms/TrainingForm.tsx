@@ -83,7 +83,7 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
     event.preventDefault();
     const slotIds = Object.values(picked);
     if (!slotIds.length) {
-      setError("Choose at least one date and time.");
+      setError("Choose at least one day.");
       return;
     }
     setError(null);
@@ -275,7 +275,7 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
 
       <fieldset>
         <legend>Dates and times</legend>
-        <p className="form-note">Choose one session on any day your child can come. You can pick one, two or all three days.</p>
+        <p className="form-note">There&apos;s one 3-hour session a day. Pick one, two or all three days.</p>
         {slots ? (
           <div className="training-days">
             {groupByDay(slots).map((day) => (

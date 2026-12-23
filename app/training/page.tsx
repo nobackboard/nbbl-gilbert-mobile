@@ -7,7 +7,7 @@ import { TRAINING_PAY_LINK } from "@/lib/training";
 import { getMinorWaivers } from "@/lib/waivers";
 
 const DESCRIPTION =
-  "Youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, ages 11–17, 90-minute sessions. Pay what you feel it's worth.";
+  "Youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, 1 PM to 4 PM, ages 11–17. Pay what you feel it's worth.";
 
 export const metadata: Metadata = {
   title: "Youth Training Sessions",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/training",
     type: "website",
-    images: [{ url: "/assets/youth-training-flyer.jpg", width: 1672, height: 941, alt: "Youth Training Sessions flyer" }],
+    images: [{ url: "/assets/youth-training-flyer-v2.jpg", width: 1672, height: 941, alt: "Youth Training Sessions flyer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Youth Training Sessions | December 28–30",
     description: DESCRIPTION,
-    images: ["/assets/youth-training-flyer.jpg"],
+    images: ["/assets/youth-training-flyer-v2.jpg"],
   },
 };
 
@@ -51,10 +51,10 @@ export default function TrainingPage() {
               </a>
             </div>
             <Image
-              src="/assets/youth-training-action.jpg"
-              alt="Youth players scrimmaging on a hoop with no backboard"
-              width={725}
-              height={234}
+              src="/assets/youth-training-gym.jpg"
+              alt="Player going up to score on the UHoop at the No Backboard Basketball Gym"
+              width={1120}
+              height={1040}
               sizes="(min-width: 900px) 44vw, 100vw"
               className="training-photo"
               priority
@@ -68,7 +68,7 @@ export default function TrainingPage() {
             </div>
             <div>
               <dt>Sessions</dt>
-              <dd>90 minutes, up to 20 kids each</dd>
+              <dd>One a day, 3 hours, up to 20 kids</dd>
             </div>
             <div>
               <dt>Where</dt>
