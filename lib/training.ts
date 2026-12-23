@@ -1,7 +1,7 @@
 /** Youth Training Sessions: shared by the /training page, its form and its API route. */
 
 /** PayPal pay-what-you-feel link. Leave empty to hide the payment buttons. */
-const PAY_LINK = "";
+const PAY_LINK = "https://www.paypal.com/ncp/payment/X2KQFENBFCJTJ";
 
 export const TRAINING_PAY_LINK = process.env.NEXT_PUBLIC_PAYPAL_LINK_TRAINING?.trim() || PAY_LINK;
 
