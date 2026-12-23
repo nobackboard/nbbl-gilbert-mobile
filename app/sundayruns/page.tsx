@@ -76,6 +76,18 @@ export default function SundayRunsPage() {
           <p className="lead">
             Complete both waivers below before you check in for Sunday Runs.
           </p>
+          <div
+            className="az-signup-callout"
+            role="note"
+            aria-label="Waiver team field instructions"
+          >
+            <p className="az-signup-callout-line">
+              On both waivers, find the field &quot;Team / organization, if any&quot;.
+            </p>
+            <p className="az-signup-callout-enter">
+              Enter &quot;Sunday Runs&quot;.
+            </p>
+          </div>
           <ol className="waiver-list az-waiver-steps">
             {STEPS.map(({ step, label, key, action }) => {
               const waiver = waivers[key];
