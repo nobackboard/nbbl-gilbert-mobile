@@ -2179,6 +2179,10 @@ footer {
   --promo-h: 40px;
 }
 
+html.announcement-banner-hidden {
+  --promo-h: 0px;
+}
+
 html {
   scroll-padding-top: calc(76px + var(--promo-h));
 }

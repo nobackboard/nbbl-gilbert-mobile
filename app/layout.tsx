@@ -3,6 +3,7 @@ import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsClickListener from "@/components/AnalyticsClickListener";
+import { HIDE_ANNOUNCEMENT_BANNER } from "@/lib/site-flags";
 import "./fonts";
 import "./globals.css";
 
@@ -61,7 +62,12 @@ export default function RootLayout({
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={
+        HIDE_ANNOUNCEMENT_BANNER ? "announcement-banner-hidden" : undefined
+      }
+    >
       <body>
         <AnalyticsClickListener />
         {children}
