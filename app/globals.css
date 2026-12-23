@@ -1670,6 +1670,40 @@ footer {
   }
 }
 
+.sunday-runs-page .form-note a {
+  color: var(--yellow);
+  text-decoration: underline;
+}
+
+.sunday-runs-details {
+  max-width: 36rem;
+  margin: 24px 0 8px;
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.sunday-runs-detail-line {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.sunday-runs-detail-line:last-child {
+  margin-bottom: 0;
+}
+
+.sunday-runs-detail-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(22px);
