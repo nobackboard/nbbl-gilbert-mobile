@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getAzExclusiveHoopsWaivers } from "@/lib/waivers";
 
+const QUESTIONS_EMAIL = "members@nobackboard.com";
+
 export const metadata: Metadata = {
   title: "AZ Exclusive Hoops open run waivers",
   description:
@@ -62,7 +64,7 @@ export default function AzExclusiveHoopsPage() {
           </ol>
           <p className="form-note">
             Questions? Email{" "}
-            <a href="mailto:info@nobackboard.com">info@nobackboard.com</a>.
+            <a href={`mailto:${QUESTIONS_EMAIL}`}>{QUESTIONS_EMAIL}</a>.
           </p>
         </div>
       </main>
