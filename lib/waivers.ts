@@ -39,3 +39,25 @@ export const WAIVER_FORMS: WaiverForm[] = [
 
 export const SMARTWAIVER_WIDGET_SRC =
   "https://app.smartwaiver.com/webpl/f.js?webpl_waiver=splashpage-195553&webpl_title=Sign%20waivers%20for%20student%20athletes&webpl_align=Right&webpl_fontsize=20&webpl_background=%23f21d2f&webpl_fontcolor=%23FFFFFF&webpl_font=Verdana";
+
+/** SmartWaiver IDs used for the AZ Exclusive Hoops open-run landing page. */
+export const AZ_EXCLUSIVE_HOOPS_WAIVER_IDS = {
+  liability: "pugqfgnkbrfaruzzzugtas",
+  media: "9hs8uv1fbvsptqu9fzhw5x",
+} as const;
+
+export function getWaiverFormById(id: string): WaiverForm | undefined {
+  return WAIVER_FORMS.find((form) => form.id === id);
+}
+
+export function getAzExclusiveHoopsWaivers(): {
+  liability: WaiverForm;
+  media: WaiverForm;
+} {
+  const liability = getWaiverFormById(AZ_EXCLUSIVE_HOOPS_WAIVER_IDS.liability);
+  const media = getWaiverFormById(AZ_EXCLUSIVE_HOOPS_WAIVER_IDS.media);
+  if (!liability || !media) {
+    throw new Error("AZ Exclusive Hoops waiver forms are not configured.");
+  }
+  return { liability, media };
+}

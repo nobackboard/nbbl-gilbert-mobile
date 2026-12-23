@@ -74,6 +74,18 @@ textarea {
   top: 12px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .shell {
   width: min(var(--max), calc(100% - 32px));
   margin: auto;
@@ -1582,6 +1594,54 @@ footer {
   line-height: 1.15;
 }
 
+.az-exclusive-hoops-page .form-note a {
+  color: var(--yellow);
+  text-decoration: underline;
+}
+
+.az-waiver-steps {
+  max-width: 28rem;
+}
+
+.az-waiver-step {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 24px 22px;
+}
+
+.az-waiver-step h2 {
+  flex: none;
+  font-size: 24px;
+}
+
+.az-step-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.az-waiver-btn {
+  width: 100%;
+  min-height: 52px;
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .az-waiver-steps {
+    max-width: 36rem;
+  }
+
+  .az-waiver-btn {
+    width: auto;
+    align-self: flex-start;
+    min-width: 18rem;
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -2117,6 +2177,10 @@ footer {
 /* ---- Academy promo: banner under the header + section ---- */
 :root {
   --promo-h: 40px;
+}
+
+html.announcement-banner-hidden {
+  --promo-h: 0px;
 }
 
 html {

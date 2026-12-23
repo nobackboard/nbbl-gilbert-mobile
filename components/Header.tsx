@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HIDE_NOV_OPEN_HOUSE } from "@/lib/site-flags";
+import { HIDE_ANNOUNCEMENT_BANNER, HIDE_NOV_OPEN_HOUSE } from "@/lib/site-flags";
 
 const ACADEMY_BAR_LONG_OPEN_HOUSE =
   "Shooting & Scoring Academy · Grades 6–9 · Open House Nov 19–21 · $30 intro class";
@@ -115,21 +115,23 @@ export default function Header() {
           <span />
         </button>
       </div>
-      <a
-        className="academy-bar"
-        href="https://academy.nobackboard.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span className="ab-new">New</span>
-        <span className="ab-long">
-          {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_LONG_ENROLLING : ACADEMY_BAR_LONG_OPEN_HOUSE}
-        </span>
-        <span className="ab-short">
-          {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_SHORT_ENROLLING : ACADEMY_BAR_SHORT_OPEN_HOUSE}
-        </span>
-        <span className="ab-go">Register →</span>
-      </a>
+      {!HIDE_ANNOUNCEMENT_BANNER ? (
+        <a
+          className="academy-bar"
+          href="https://academy.nobackboard.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="ab-new">New</span>
+          <span className="ab-long">
+            {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_LONG_ENROLLING : ACADEMY_BAR_LONG_OPEN_HOUSE}
+          </span>
+          <span className="ab-short">
+            {HIDE_NOV_OPEN_HOUSE ? ACADEMY_BAR_SHORT_ENROLLING : ACADEMY_BAR_SHORT_OPEN_HOUSE}
+          </span>
+          <span className="ab-go">Register →</span>
+        </a>
+      ) : null}
     </header>
   );
 }
