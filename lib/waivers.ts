@@ -50,6 +50,21 @@ export function getWaiverFormById(id: string): WaiverForm | undefined {
   return WAIVER_FORMS.find((form) => form.id === id);
 }
 
+/** SmartWaiver IDs a parent signs for a child in Youth Training Sessions. */
+export const MINOR_WAIVER_IDS = {
+  liability: "qqjwuvczszqltachbpia2",
+  media: "ctpkadpmynwsfthiyjtgii",
+} as const;
+
+export function getMinorWaivers(): { liability: WaiverForm; media: WaiverForm } {
+  const liability = getWaiverFormById(MINOR_WAIVER_IDS.liability);
+  const media = getWaiverFormById(MINOR_WAIVER_IDS.media);
+  if (!liability || !media) {
+    throw new Error("Minor athlete waiver forms are not configured.");
+  }
+  return { liability, media };
+}
+
 export function getAzExclusiveHoopsWaivers(): {
   liability: WaiverForm;
   media: WaiverForm;

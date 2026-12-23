@@ -117,6 +117,14 @@ The SmartWaiver Waiver Index widget (`splashpage-195553`) loads on the homepage 
 
 To add another form, append it to `WAIVER_FORMS` in `lib/waivers.ts`. The index widget already lists every waiver on splash page `195553`.
 
+### Youth Training Sessions (`/training`)
+
+Parents sign up a child for December 28–30, 2026 (`app/training/page.tsx`, `components/forms/TrainingForm.tsx`). Sign-ups are **not** stored here or in HubSpot: `app/api/training/route.ts` passes them to the back office (`https://backoffice.nobackboard.com/sign/up/training`), which holds the time slots, enforces the limit per slot, and lists sign-ups on **Training sign-ups**. Change dates, limits and closing time there (`nobackboard/nbbl-backoffice`, README › Training sign-ups).
+
+- The PayPal donation button appears after sign-up once `DONATION_LINK` in `lib/training.ts` (or `NEXT_PUBLIC_PAYPAL_LINK_DONATION`) is set.
+- The form carries `data-hs-do-not-collect`, so HubSpot's tracking script does not copy children's details.
+- To test locally, run the back office with `npm run dev` and set `TRAINING_API_URL=http://localhost:8787/sign/up/training`.
+
 ### Footer legal documents
 
 The footer links to **Waivers** (`/waivers`) and to public PDFs in `public/assets/`. PDFs open in a new tab.
