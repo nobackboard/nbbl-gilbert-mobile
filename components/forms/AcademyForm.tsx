@@ -137,9 +137,9 @@ export default function AcademyForm() {
       if (!response.ok || !data.success) {
         const fallback =
           data.stage === "hubspot"
-            ? "We could not save your interest in HubSpot. Please try again or email info@nobackboard.com."
+            ? "We could not save your interest in HubSpot. Please try again or email members@nobackboard.com."
             : data.stage === "configuration"
-              ? "Academy interest is not configured yet. Email info@nobackboard.com."
+              ? "Academy interest is not configured yet. Email members@nobackboard.com."
               : "Unable to submit your request.";
         throw new Error(data.error ?? fallback);
       }

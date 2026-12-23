@@ -42,7 +42,7 @@ export default function Footer() {
             © 2026 No Backboard Basketball League
           </div>
           <div className="footer-small footer-copy">
-            <a href="mailto:info@nobackboard.com">info@nobackboard.com</a>
+            <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>
           </div>
         </div>
       </div>

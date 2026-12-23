@@ -7,7 +7,7 @@ type InquiryBody = { kind?: "creator" | "fundraiser"; fields?: Record<string, un
 export async function POST(request: Request) {
   const body = parseJsonBody<InquiryBody>(await request.json());
   if (!body?.kind || !body.fields) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
-  if (!isHubSpotConfigured(body.kind)) return NextResponse.json({ error: "HubSpot is not configured. Add portal and form IDs to Vercel, or email info@nobackboard.com.", hubspot: "failed" }, { status: 503 });
+  if (!isHubSpotConfigured(body.kind)) return NextResponse.json({ error: "HubSpot is not configured. Add portal and form IDs to Vercel, or email members@nobackboard.com.", hubspot: "failed" }, { status: 503 });
   const fields = body.fields;
 
   if (body.kind === "creator") {

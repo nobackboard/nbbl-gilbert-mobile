@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     const sessionPackage = getSessionPackage(packageId);
     if (!sessionPackage) return NextResponse.json({ error: "Invalid package selected" }, { status: 400 });
     const paymentUrl = getPayPalPaymentLink(sessionPackage.id);
-    if (!paymentUrl) return NextResponse.json({ error: "PayPal payment link is not configured for this package. Email info@nobackboard.com to complete your request." }, { status: 503 });
+    if (!paymentUrl) return NextResponse.json({ error: "PayPal payment link is not configured for this package. Email members@nobackboard.com to complete your request." }, { status: 503 });
     const hubspotResult = await submitPaidLead({ kind: "session", fields, packageName: sessionPackage.name, hutk: body.hutk, pageUri: request.headers.get("referer") ?? undefined });
     return NextResponse.json({ paymentUrl, label: sessionPackage.name, amount: formatPriceDecimal(sessionPackage.priceCents), warning: hubspotResult.warning, hubspot: hubspotResult.status, hubspotDiagnostic: hubspotResult.diagnostic });
   }
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const athleteCount = Number(getStringField(fields, "athleteCount"));
     if (!Number.isFinite(athleteCount) || athleteCount < 1 || athleteCount > 8) return NextResponse.json({ error: "Athlete count must be between 1 and 8" }, { status: 400 });
     const paymentUrl = getPayPalPaymentLink(SHOWCASE_PRODUCT.id);
-    if (!paymentUrl) return NextResponse.json({ error: "PayPal payment link is not configured for showcase entry. Email info@nobackboard.com to complete your request." }, { status: 503 });
+    if (!paymentUrl) return NextResponse.json({ error: "PayPal payment link is not configured for showcase entry. Email members@nobackboard.com to complete your request." }, { status: 503 });
     const hubspotResult = await submitPaidLead({ kind: "showcase", fields, packageName: SHOWCASE_PRODUCT.name, hutk: body.hutk, pageUri: request.headers.get("referer") ?? undefined });
     return NextResponse.json({ paymentUrl, label: SHOWCASE_PRODUCT.name, amount: formatPriceDecimal(SHOWCASE_PRODUCT.priceCents), warning: hubspotResult.warning, hubspot: hubspotResult.status, hubspotDiagnostic: hubspotResult.diagnostic });
   }
