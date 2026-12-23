@@ -72,7 +72,7 @@ export async function submitAcademyInterest(input: AcademySubmitInput): Promise<
       status: 503,
       stage: "configuration",
       error:
-        "HubSpot is not configured for NBBL Academy interest. Add HUBSPOT_FORM_ACADEMY to your environment, or email info@nobackboard.com.",
+        "HubSpot is not configured for NBBL Academy interest. Add HUBSPOT_FORM_ACADEMY to your environment, or email members@nobackboard.com.",
       hubspot: "failed",
     };
   }

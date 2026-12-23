@@ -51,7 +51,7 @@ export default function WaiversPage() {
           </ul>
           <p className="form-note">
             Questions? Email{" "}
-            <a href="mailto:info@nobackboard.com">info@nobackboard.com</a>.
+            <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>.
           </p>
         </div>
       </main>

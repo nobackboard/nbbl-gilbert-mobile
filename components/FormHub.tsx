@@ -108,7 +108,7 @@ export default function FormHub() {
 
       <p className="form-fallback">
         Prefer email?{" "}
-        <a href="mailto:info@nobackboard.com">info@nobackboard.com</a>
+        <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>
       </p>
     </div>
   );

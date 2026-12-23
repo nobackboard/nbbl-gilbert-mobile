@@ -142,7 +142,7 @@ export type AcademyValidationInput = {
 };
 
 export const ACADEMY_HONEYPOT_ERROR =
-  "We could not verify this submission. If your browser autofilled a hidden field, refresh the page and try again, or email info@nobackboard.com.";
+  "We could not verify this submission. If your browser autofilled a hidden field, refresh the page and try again, or email members@nobackboard.com.";
 
 export function validateAcademySubmission(input: AcademyValidationInput): string | null {
   const honeypot = (input.botCheck ?? input.companyWebsite ?? "").trim();
@@ -166,7 +166,7 @@ export function validateAcademySubmission(input: AcademyValidationInput): string
     return "Number of interested children must be a positive whole number";
   }
   if (childCount > ACADEMY_MAX_CHILDREN) {
-    return `Number of interested children cannot exceed ${ACADEMY_MAX_CHILDREN} per submission (technical limit). Email info@nobackboard.com if you need to register more.`;
+    return `Number of interested children cannot exceed ${ACADEMY_MAX_CHILDREN} per submission (technical limit). Email members@nobackboard.com if you need to register more.`;
   }
   const gradesResult = normalizeChildGrades(input.childGrades, childCount);
   if (typeof gradesResult === "string") {

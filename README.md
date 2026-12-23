@@ -98,7 +98,7 @@ Visual and UX updates:
 
 ### Contact email
 
-Site-wide contact email is [info@nobackboard.com](mailto:info@nobackboard.com), including footer, form fallback, PayPal notices, and HubSpot error copy.
+Site-wide contact email is [members@nobackboard.com](mailto:members@nobackboard.com), including footer, form fallback, PayPal notices, and HubSpot error copy.
 
 ### Waivers (SmartWaiver)
 
@@ -252,7 +252,7 @@ Add these to `.env.local`:
 | `HUBSPOT_FORM_FUNDRAISER` | Form GUID for fundraiser inquiries |
 | `HUBSPOT_FORM_ACADEMY` | Form GUID for NBBL Academy interest (see `docs/HUBSPOT_ACADEMY.md`) |
 
-Local `.env.local` already has the PayPal payment links and HubSpot portal/form IDs. Production still needs the same values in Vercel (or the host). Until a value is set, paid forms tell the visitor to email [info@nobackboard.com](mailto:info@nobackboard.com), and inquiry forms return a configuration error.
+Local `.env.local` already has the PayPal payment links and HubSpot portal/form IDs. Production still needs the same values in Vercel (or the host). Until a value is set, paid forms tell the visitor to email [members@nobackboard.com](mailto:members@nobackboard.com), and inquiry forms return a configuration error.
 
 ## HubSpot Setup
 
@@ -339,7 +339,7 @@ Optional extra filter: `nbbl_segment` is equal to the same label. Prefer form su
 
 Local `.env.local` already has `HUBSPOT_PORTAL_ID`, `NEXT_PUBLIC_HUBSPOT_PORTAL_ID`, and the four `HUBSPOT_FORM_*` GUIDs. Add the same values in Vercel (or the host) and redeploy, or production will not write contacts.
 
-If a form GUID is missing, paid forms still go to PayPal and show a HubSpot warning; inquiry forms return a configuration error. Email fallback: [info@nobackboard.com](mailto:info@nobackboard.com).
+If a form GUID is missing, paid forms still go to PayPal and show a HubSpot warning; inquiry forms return a configuration error. Email fallback: [members@nobackboard.com](mailto:members@nobackboard.com).
 
 ## PayPal Setup
 
@@ -362,7 +362,7 @@ Paid forms use **PayPal Payment Links** created in a PayPal Business account.
 | Four Session Development Cycle | $1,900 | `NEXT_PUBLIC_PAYPAL_LINK_CLUB_4_SESSION` |
 | Club Team Showcase entry | $360 | `NEXT_PUBLIC_PAYPAL_LINK_SHOWCASE` |
 
-All seven links are already in local `.env.local`. Copy them into Vercel for production. Until a package's link is configured, **Continue to payment** tells the visitor to email [info@nobackboard.com](mailto:info@nobackboard.com).
+All seven links are already in local `.env.local`. Copy them into Vercel for production. Until a package's link is configured, **Continue to payment** tells the visitor to email [members@nobackboard.com](mailto:members@nobackboard.com).
 
 REST order create/capture routes remain in the repo as a fallback. They are not used by the booking forms. The capture route still sends extra HubSpot fields (`notes`, `payment_status`, `paypal_order_id`, `amount_paid`) that the payment-link checkout does not use.
 
@@ -455,7 +455,7 @@ Set the same environment variables in Vercel.
 
 ## Contact
 
-- **Email:** [info@nobackboard.com](mailto:info@nobackboard.com)
+- **Email:** [members@nobackboard.com](mailto:members@nobackboard.com)
 - **Location:** Gilbert, Arizona
 
 ## License

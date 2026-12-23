@@ -25,7 +25,7 @@ export default function ThanksPage() {
           </p>
           <p className="form-note">
             Questions? Email{" "}
-            <a href="mailto:info@nobackboard.com">info@nobackboard.com</a>.
+            <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>.
           </p>
           <Link className="btn primary" href="/#book">
             Back to NBBL Gilbert →
