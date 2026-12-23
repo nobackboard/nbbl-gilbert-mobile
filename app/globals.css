@@ -2161,11 +2161,11 @@ footer {
   .navlinks {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 13px;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.04em;
     color: #dfe1e6;
   }
 
@@ -2468,4 +2468,269 @@ body.nav-open .academy-bar {
 .thanks-page,
 .waivers-page {
   padding-top: calc(140px + var(--promo-h));
+}
+
+/* Youth Training Sessions (/training) */
+.training-intro {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.training-intro h1 {
+  font-size: clamp(56px, 13vw, 104px);
+  margin: 10px 0 18px;
+}
+
+.training-intro h1 span {
+  display: block;
+  color: var(--yellow);
+}
+
+.training-when {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 8px 14px;
+  background: var(--red);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(22px, 5.6vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.training-photo {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.training-facts {
+  display: grid;
+  gap: 18px 32px;
+  margin: 40px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.training-facts dt {
+  color: var(--yellow);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.training-facts dd {
+  margin: 2px 0 0;
+}
+
+.training-signup {
+  max-width: 760px;
+  margin-top: 56px;
+}
+
+.training-signup h2 {
+  font-size: clamp(44px, 10vw, 72px);
+  margin: 0 0 20px;
+}
+
+.training-form fieldset {
+  min-width: 0;
+  margin: 32px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.training-form legend {
+  padding: 0;
+  margin-bottom: 14px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.training-form .form-field {
+  align-content: start;
+}
+
+.training-form input[type="date"] {
+  color-scheme: dark;
+  min-height: 50px;
+}
+
+.training-must {
+  padding: 18px 20px 20px;
+  background: var(--yellow);
+  color: #090a0f;
+}
+
+.training-must h3,
+.training-must h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.training-must p {
+  margin: 0;
+}
+
+.training-must ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.training-label {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.training-skills {
+  margin-top: 20px;
+}
+
+.training-days {
+  display: grid;
+  gap: 20px;
+}
+
+.training-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: #0b0c10;
+  cursor: pointer;
+}
+
+.training-option:has(input:checked) {
+  border-color: var(--yellow);
+}
+
+.training-option:has(input:focus-visible) {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.training-option.is-off {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.training-option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--yellow);
+}
+
+.training-option strong,
+.training-option small {
+  display: block;
+}
+
+.training-option small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.training-option .training-spots {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.training-pay {
+  max-width: 760px;
+  margin: 56px 0 32px;
+  scroll-margin-top: 110px;
+}
+
+.training-pay h2 {
+  font-size: clamp(36px, 8vw, 56px);
+  margin: 0 0 12px;
+}
+
+.training-form > .form-checkbox {
+  margin: 28px 0 24px;
+}
+
+.training-done h3 {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 8vw, 56px);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.training-done h3:focus {
+  outline: none;
+}
+
+.training-booked li {
+  margin-bottom: 10px;
+}
+
+.training-booked strong {
+  display: block;
+}
+
+.training-booked {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+
+.training-paid,
+.training-done > .btn {
+  margin-top: 24px;
+}
+
+@media (min-width: 700px) {
+  .training-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .training-days {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .training-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+
+  .training-facts {
+    grid-template-columns: auto auto 1.4fr 1.2fr;
+  }
+}
+
+/* Ten menu links on one line on smaller laptops */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .navlinks,
+  .navlinks.open {
+    gap: 11px;
+    letter-spacing: 0;
+  }
+
+  .navlinks a,
+  .navlinks.open a {
+    font-size: 10.5px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
 }

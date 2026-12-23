@@ -14,6 +14,7 @@ const ACADEMY_BAR_SHORT_ENROLLING = "Shooting & Scoring Academy";
 
 const LINKS: Array<{ href: string; label: string; external?: boolean }> = [
   { href: "https://academy.nobackboard.com/", label: "Academy", external: true },
+  { href: "/training", label: "Youth Training" },
   { href: "/#book", label: "Train Your Team" },
   { href: "/#showcases", label: "Showcases" },
   { href: "/#difference", label: "The NBBL Difference" },
