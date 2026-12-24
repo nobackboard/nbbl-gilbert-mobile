@@ -157,9 +157,9 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
 
         {TRAINING_PAY_LINK ? (
           <div className="training-paid">
-            <p>Sessions are free. You can leave a donation of any size if you&apos;re able.</p>
+            <p>There&apos;s no set price for these sessions. Pay what you feel they&apos;re worth.</p>
             <a className="btn outline" href={TRAINING_PAY_LINK} target="_blank" rel="noopener noreferrer">
-              Donate with PayPal
+              Pay with PayPal
               <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>

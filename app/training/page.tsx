@@ -7,7 +7,7 @@ import { TRAINING_PAY_LINK } from "@/lib/training";
 import { getMinorWaivers } from "@/lib/waivers";
 
 const DESCRIPTION =
-  "Youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, 1:00 PM to 4:00 PM. 7th and 8th grades only. Free plus a donation of any size.";
+  "Youth basketball training at No Backboard Basketball Gym in Gilbert, AZ. December 28–30, 1:00 PM to 4:00 PM. 7th and 8th grades only. Pay what you feel it's worth.";
 
 export const metadata: Metadata = {
   title: "Youth Training Sessions",
@@ -43,8 +43,8 @@ export default function TrainingPage() {
               </h1>
               <p className="training-when">December 28–30 · 1:00 PM – 4:00 PM</p>
               <p className="lead">
-                Ball handling, finishing, shooting, and organized scrimmages led by Coach LT. Sessions
-                are free; bring a donation of any size if you&apos;re able.
+                Ball handling, finishing, shooting, and organized scrimmages led by Coach LT. Pay what
+                you feel these sessions are worth.
               </p>
               <a className="btn primary" href="#sign-up">
                 Sign up your child
@@ -70,7 +70,7 @@ export default function TrainingPage() {
             </div>
             <div>
               <dt>Cost</dt>
-              <dd>Free + donation of any size</dd>
+              <dd>Free — pay what you feel it&apos;s worth</dd>
             </div>
             <div>
               <dt>Sessions</dt>
@@ -140,15 +140,15 @@ export default function TrainingPage() {
 
           <section id="pay" className="training-pay" aria-labelledby="pay-title">
             <h2 id="pay-title" className="display">
-              Free + donation
+              Pay what you feel
             </h2>
             <p className="lead">
-              There&apos;s no set fee for these sessions. They&apos;re free to attend. If you&apos;re
-              able, you can leave a donation of any size.
+              There&apos;s no set price for these sessions. Pay what you feel they&apos;re worth to you
+              and your child.
             </p>
             {TRAINING_PAY_LINK ? (
               <a className="btn outline" href={TRAINING_PAY_LINK} target="_blank" rel="noopener noreferrer">
-                Donate with PayPal
+                Pay with PayPal
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
             ) : null}
