@@ -157,9 +157,9 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
 
         {TRAINING_PAY_LINK ? (
           <div className="training-paid">
-            <p>There&apos;s no set price for these first sessions. Pay what you feel they&apos;re worth.</p>
+            <p>Sessions are free. You can leave a donation of any size if you&apos;re able.</p>
             <a className="btn outline" href={TRAINING_PAY_LINK} target="_blank" rel="noopener noreferrer">
-              Pay with PayPal
+              Donate with PayPal
               <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
@@ -249,7 +249,7 @@ export default function TrainingForm({ waivers }: { waivers: Waivers }) {
           <label className="form-field">
             <span>Birthdate</span>
             <input {...childInput("child_dob")} type="date" min="1920-01-01" max={new Date().toISOString().slice(0, 10)} suppressHydrationWarning autoComplete="off" />
-            <small>These sessions are designed for ages 11 to 17.</small>
+            <small>7th and 8th graders only.</small>
           </label>
         </div>
         <div className="training-skills" role="radiogroup" aria-label="Skill level">

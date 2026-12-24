@@ -2487,6 +2487,19 @@ body.nav-open .academy-bar {
   color: var(--yellow);
 }
 
+.training-grade {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  background: var(--yellow);
+  color: var(--red);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(18px, 4.8vw, 26px);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
 .training-when {
   display: inline-block;
   margin: 0 0 6px;
@@ -2522,6 +2535,91 @@ body.nav-open .academy-bar {
 
 .training-facts dd {
   margin: 2px 0 0;
+}
+
+.training-facts-highlight {
+  color: var(--yellow);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.training-trainer {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 2px solid var(--red);
+}
+
+.training-trainer h2 {
+  font-size: clamp(48px, 11vw, 88px);
+  margin: 0 0 24px;
+  line-height: 0.95;
+}
+
+.training-trainer-card {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+  border: 2px solid #6b4a2e;
+  background: #0b0c10;
+}
+
+.training-trainer-photo {
+  margin: 0 auto;
+  max-width: 320px;
+}
+
+.training-trainer-image {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.training-trainer-legal {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+}
+
+.training-trainer-org {
+  margin: 0 0 16px;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+.training-trainer-org a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.training-trainer-org a:hover {
+  color: #fff;
+}
+
+.training-trainer-creds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.training-trainer-creds li + li {
+  margin-top: 6px;
+}
+
+.training-signup-note {
+  margin: -8px 0 4px;
+  max-width: 52ch;
+}
+
+.training-signup-note strong {
+  color: var(--yellow);
 }
 
 .training-signup {
@@ -2703,6 +2801,16 @@ body.nav-open .academy-bar {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .training-trainer-card {
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .training-trainer-photo {
+    margin: 0;
+  }
+
   .training-days {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2715,7 +2823,7 @@ body.nav-open .academy-bar {
   }
 
   .training-facts {
-    grid-template-columns: auto auto 1.4fr 1.2fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
